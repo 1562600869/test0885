@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水彩颜料色卡记录工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 水彩颜料色卡记录工具</h1>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索颜色名...">
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="form-section">
+                    <h2>添加颜料</h2>
+                    <form id="paintForm">
+                        <div class="form-group">
+                            <label>品牌</label>
+                            <select id="brand" required>
+                                <option value="史明克">史明克</option>
+                                <option value="丹尼尔史密斯">丹尼尔史密斯</option>
+                                <option value="荷尔拜因">荷尔拜因</option>
+                                <option value="温莎牛顿">温莎牛顿</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>颜色名</label>
+                            <input type="text" id="colorName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>颜色系列</label>
+                            <input type="text" id="colorSeries" placeholder="如：土色系、蓝色系等">
+                        </div>
+                        <div class="form-group">
+                            <label>十六进制颜色</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="colorPicker" value="#4A90D9">
+                                <input type="text" id="hexColor" value="#4A90D9">
+                            </div>
+                            <div class="field-error" id="hexColorError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>透明度</label>
+                            <select id="transparency" required>
+                                <option value="透明">透明</option>
+                                <option value="半透明">半透明</option>
+                                <option value="不透明">不透明</option>
+                            </select>
+                            <div class="field-error" id="transparencyError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>粒化</label>
+                            <select id="granulation" required>
+                                <option value="有">有</option>
+                                <option value="轻微">轻微</option>
+                                <option value="无">无</option>
+                            </select>
+                            <div class="field-error" id="granulationError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>评分 (1-5)</label>
+                            <div class="rating-input">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                                <input type="hidden" id="rating" value="3">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">添加颜料</button>
+                    </form>
+                </div>
+
+                <div class="stats-section">
+                    <h3>统计</h3>
+                    <div id="stats"></div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="canvas-container">
+                    <canvas id="colorWall"></canvas>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
